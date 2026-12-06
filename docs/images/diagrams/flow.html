@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>날씨 관측값이 모기활동지수와 행동 안내가 되는 흐름</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; background: #F7F7F8; color: #111113; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1040px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #6B6B73; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; color: #111113; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">동작 방식 · 모기 예보</p>
+    <h1>날씨 관측값이 모기활동지수와 행동 안내가 되는 흐름</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flow-title flow-desc">
+        <title id="flow-title">날씨 관측값이 모기활동지수와 행동 안내가 되는 흐름</title>
+        <desc id="flow-desc">도시 목록마다 OpenWeatherMap의 현재 날씨, 대기질, 예보를 동시에 부르고, 실패하면 데이터가 없을 때만 대체 데이터를 쓴다. 응답을 정리해 기온·습도·바람으로 100점 지수를 내고 4단계로 판정해 화면에 보인다. 상세 화면은 일출·일몰을 더 받아 오늘 조심할 시간을 보인다.</desc>
+        <defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6B6B73"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5E4460"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2459D6"/></marker></defs>
+        <rect width="100%" height="100%" fill="#F7F7F8"/>
+        <path d="M 480,88 V 120" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 480,176 V 204" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 400,244 H 260" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 170,272 V 420 Q 170,428 178,428 H 380" fill="none" stroke="#6B6B73" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <path d="M 480,284 V 316" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 480,372 V 400" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 480,456 V 484" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 480,540 V 568" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 580,596 H 700" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 800,568 V 540" fill="none" stroke="#6B6B73" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="314" y="222" width="32" height="16" rx="2" fill="#F7F7F8"/>
+        <text x="330" y="234" fill="#5E5E66" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">실패</text>
+        <rect x="484" y="292" width="32" height="16" rx="2" fill="#F7F7F8"/>
+        <text x="500" y="304" fill="#5E5E66" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">성공</text>
+        <rect x="610" y="574" width="60" height="16" rx="2" fill="#F7F7F8"/>
+        <text x="640" y="586" fill="#5E5E66" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">상세 화면</text>
+        <rect x="380" y="40" width="200" height="48" rx="20" fill="#F7F7F8"/>
+        <rect x="380" y="40" width="200" height="48" rx="20" fill="rgba(17,17,19,0.03)" stroke="rgba(17,17,19,0.3)" stroke-width="1"/>
+        <text x="480" y="61" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">도시 목록</text>
+        <text x="480" y="79" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">기본 다섯 곳 + 검색으로 추가</text>
+        <rect x="380" y="120" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="380" y="120" width="200" height="56" rx="6" fill="rgba(36,89,214,0.05)" stroke="#2459D6" stroke-width="1"/>
+        <text x="480" y="145" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">날씨 · 대기질 · 예보</text>
+        <text x="480" y="161" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">OpenWeatherMap · 동시 호출</text>
+        <polygon points="480,204 560,244 480,284 400,244" fill="#F7F7F8"/>
+        <polygon points="480,204 560,244 480,284 400,244" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="480" y="240" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">호출이</text>
+        <text x="480" y="256" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">성공했나?</text>
+        <rect x="80" y="216" width="180" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="80" y="216" width="180" height="56" rx="6" fill="rgba(17,17,19,0.03)" stroke="rgba(17,17,19,0.3)" stroke-width="1"/>
+        <text x="170" y="241" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">대체 데이터</text>
+        <text x="170" y="259" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">화면에 데이터가 없을 때만</text>
+        <rect x="380" y="316" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="380" y="316" width="200" height="56" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="480" y="341" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">응답 정리</text>
+        <text x="480" y="359" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">날씨 코드 5종 · 예보를 하루로</text>
+        <rect x="380" y="400" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="380" y="400" width="200" height="56" rx="6" fill="rgba(94,68,96,0.08)" stroke="#5E4460" stroke-width="1"/>
+        <text x="480" y="425" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">모기활동지수 100점</text>
+        <text x="480" y="443" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">기온 50 · 습도 30 · 바람 20</text>
+        <rect x="380" y="484" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="380" y="484" width="200" height="56" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="480" y="509" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">4단계 판정</text>
+        <text x="480" y="527" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">쾌적 · 관심 · 주의 · 불쾌</text>
+        <rect x="380" y="568" width="200" height="56" rx="20" fill="#F7F7F8"/>
+        <rect x="380" y="568" width="200" height="56" rx="20" fill="rgba(17,17,19,0.03)" stroke="rgba(17,17,19,0.3)" stroke-width="1"/>
+        <text x="480" y="593" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">화면과 행동 안내</text>
+        <text x="480" y="611" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">대시보드 · 랭킹 · 상세 · 예보</text>
+        <rect x="700" y="568" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="700" y="568" width="200" height="56" rx="6" fill="rgba(36,89,214,0.05)" stroke="#2459D6" stroke-width="1"/>
+        <text x="800" y="593" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">일출 · 일몰</text>
+        <text x="800" y="609" fill="#6B6B73" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">sunrise-sunset.org · 키 없음</text>
+        <rect x="700" y="484" width="200" height="56" rx="6" fill="#F7F7F8"/>
+        <rect x="700" y="484" width="200" height="56" rx="6" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="800" y="509" fill="#111113" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">오늘 조심할 시간</text>
+        <text x="800" y="527" fill="#6B6B73" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">일몰 뒤 2시간 · 일출 전 1시간</text>
+        <line x1="40" y1="660" x2="920" y2="660" stroke="rgba(17,17,19,0.1)" stroke-width="0.8"/>
+        <rect x="40" y="680" width="28" height="16" rx="8" fill="rgba(17,17,19,0.03)" stroke="rgba(17,17,19,0.3)" stroke-width="1"/>
+        <text x="76" y="693" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">시작 · 끝</text>
+        <rect x="152" y="680" width="28" height="16" rx="3" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="188" y="693" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">단계</text>
+        <polygon points="256,680 272,688 256,696 240,688" fill="#FFFFFF" stroke="#111113" stroke-width="1"/>
+        <text x="280" y="693" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">분기</text>
+        <rect x="332" y="680" width="28" height="16" rx="3" fill="rgba(36,89,214,0.05)" stroke="#2459D6" stroke-width="1"/>
+        <text x="368" y="693" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">외부 API</text>
+        <rect x="445" y="680" width="28" height="16" rx="3" fill="rgba(94,68,96,0.08)" stroke="#5E4460" stroke-width="1"/>
+        <text x="481" y="693" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">지수 산출</text>
+        <path d="M 561,688 H 589" fill="none" stroke="#6B6B73" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <text x="597" y="693" fill="#6B6B73" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="start">실패 시 대체</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
